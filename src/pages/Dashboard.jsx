@@ -33,7 +33,7 @@ export default function Dashboard({ appState }) {
 
   return (
     <Layout>
-      <div className="min-h-[100dvh] -my-6 -mx-5 px-5 py-6 pb-24">
+      <div className="min-h-dvh -my-6 -mx-5 px-5 py-6 pb-24">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -41,7 +41,7 @@ export default function Dashboard({ appState }) {
             <h1 className="font-heading text-2xl font-bold text-sp-white">SafePing</h1>
           </div>
           <button onClick={handleLogoTap}>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sp-blue to-sp-cyan flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-sp-blue to-sp-cyan flex items-center justify-center">
               <Shield size={20} className="text-white" />
             </div>
           </button>
@@ -105,7 +105,7 @@ export default function Dashboard({ appState }) {
         {/* Test CTA */}
         <motion.button
           onClick={() => navigate('/test')}
-          className="w-full py-5 rounded-2xl bg-gradient-to-r from-sp-blue to-sp-cyan text-white font-heading font-semibold text-lg flex items-center justify-center gap-3 relative overflow-hidden"
+          className="w-full py-5 rounded-2xl bg-linear-to-r from-sp-blue to-sp-cyan text-white font-heading font-semibold text-lg flex items-center justify-center gap-3 relative overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.4 }}

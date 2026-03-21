@@ -1,26 +1,23 @@
 @import "tailwindcss";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
-@import "@fontsource/space-grotesk/400.css";
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/space-grotesk/600.css";
-@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
 
 @theme {
-  --color-sp-navy: #0F172A;
-  --color-sp-slate: #1E293B;
-  --color-sp-blue: #3B82F6;
-  --color-sp-cyan: #06B6D4;
-  --color-sp-green: #10B981;
-  --color-sp-amber: #F59E0B;
-  --color-sp-red: #EF4444;
-  --color-sp-white: #F8FAFC;
-  --color-sp-gray: #94A3B8;
+  --color-sp-navy: #080C18;
+  --color-sp-navy-light: #0E1525;
+  --color-sp-slate: #161E30;
+  --color-sp-blue: #4F8EFF;
+  --color-sp-cyan: #22D3EE;
+  --color-sp-green: #34D399;
+  --color-sp-amber: #FBBF24;
+  --color-sp-red: #F87171;
+  --color-sp-white: #F1F5F9;
+  --color-sp-gray: #64748B;
 
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
 }
 
 * {
@@ -32,9 +29,9 @@
 html, body {
   height: 100%;
   min-height: 100dvh;
-  background-color: #0F172A;
-  color: #F8FAFC;
-  font-family: 'Inter', sans-serif;
+  background-color: #080C18;
+  color: #F1F5F9;
+  font-family: 'Outfit', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -50,29 +47,29 @@ input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 8px;
-  border-radius: 4px;
+  height: 6px;
+  border-radius: 3px;
   outline: none;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #3B82F6;
+  background: #4F8EFF;
   cursor: pointer;
-  border: 3px solid #F8FAFC;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  border: 2px solid #F1F5F9;
+  box-shadow: 0 0 12px rgba(79,142,255,0.4), 0 2px 8px rgba(0,0,0,0.3);
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #3B82F6;
+  background: #4F8EFF;
   cursor: pointer;
-  border: 3px solid #F8FAFC;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  border: 2px solid #F1F5F9;
+  box-shadow: 0 0 12px rgba(79,142,255,0.4), 0 2px 8px rgba(0,0,0,0.3);
 }

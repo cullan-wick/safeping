@@ -10,7 +10,7 @@ export default function SetThreshold({ appState }) {
 
   return (
     <Layout>
-      <div className="flex flex-col min-h-[100dvh] -my-6 -mx-5 px-5 py-6">
+      <div className="flex flex-col min-h-dvh -my-6 -mx-5 px-5 py-6">
         {/* Step indicator */}
         <div className="flex items-center gap-2 mb-2">
           <div className="h-1 flex-1 rounded-full bg-sp-blue" />

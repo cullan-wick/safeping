@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
 import { ArrowRight } from 'lucide-react';
 import Layout from '../components/Layout';
 import ContactCard from '../components/ContactCard';
@@ -25,7 +25,7 @@ export default function AddContacts({ appState }) {
 
   return (
     <Layout>
-      <div className="flex flex-col min-h-[100dvh] -my-6 -mx-5 px-5 py-6">
+      <div className="flex flex-col min-h-dvh -my-6 -mx-5 px-5 py-6">
         {/* Step indicator */}
         <div className="flex items-center gap-2 mb-2">
           <div className="h-1 flex-1 rounded-full bg-sp-blue" />

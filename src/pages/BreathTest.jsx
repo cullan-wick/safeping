@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Wind, Smartphone } from 'lucide-react';
-import Layout from '../components/Layout';
-import CountdownTimer from '../components/CountdownTimer';
-import BreathAnimation from '../components/BreathAnimation';
-import { useBreathTest } from '../hooks/useBreathTest';
-import { getBacStatus } from '../utils/bac';
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
+import { Wind, Smartphone } from "lucide-react";
+import Layout from "../components/Layout";
+import CountdownTimer from "../components/CountdownTimer";
+import BreathAnimation from "../components/BreathAnimation";
+import { useBreathTest } from "../hooks/useBreathTest";
+import { getBacStatus } from "../utils/bac";
 
 export default function BreathTest({ appState }) {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ export default function BreathTest({ appState }) {
 
   // Navigate to result when test completes
   useEffect(() => {
-    if (phase === 'result' && bacResult !== null) {
+    if (phase === "result" && bacResult !== null) {
       const status = getBacStatus(bacResult, state.threshold);
 
       // Save test to history
@@ -33,7 +33,7 @@ export default function BreathTest({ appState }) {
         bac: bacResult,
         threshold: state.threshold,
         status,
-        alertsSent: status === 'alert' ? state.contacts.map((c) => c.id) : [],
+        alertsSent: status === "alert" ? state.contacts.map((c) => c.id) : [],
       };
 
       setState((prev) => ({
@@ -55,14 +55,14 @@ export default function BreathTest({ appState }) {
   // Auto-start when mounting
   useEffect(() => {
     startTest();
-  }, []);
+  }, [startTest]);
 
   return (
     <Layout noPadding>
-      <div className="min-h-[100dvh] bg-sp-navy flex flex-col items-center justify-center px-6">
+      <div className="min-h-dvh bg-sp-navy flex flex-col items-center justify-center px-6">
         <AnimatePresence mode="wait">
           {/* READY phase */}
-          {phase === 'ready' && (
+          {phase === "ready" && (
             <motion.div
               key="ready"
               className="flex flex-col items-center text-center"
@@ -74,7 +74,11 @@ export default function BreathTest({ appState }) {
               <motion.div
                 className="w-20 h-20 rounded-2xl bg-sp-slate flex items-center justify-center mb-6"
                 animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               >
                 <Smartphone size={36} className="text-sp-cyan" />
               </motion.div>
@@ -86,7 +90,7 @@ export default function BreathTest({ appState }) {
               </p>
               <motion.button
                 onClick={beginCountdown}
-                className="px-8 py-4 rounded-2xl bg-gradient-to-r from-sp-blue to-sp-cyan text-white font-heading font-semibold text-base flex items-center gap-2"
+                className="w-full max-w-xs px-8 py-4 rounded-2xl bg-linear-to-r from-sp-blue to-sp-cyan text-white font-heading font-semibold text-base flex items-center justify-center gap-2"
                 whileTap={{ scale: 0.95 }}
               >
                 <Wind size={20} />
@@ -96,7 +100,7 @@ export default function BreathTest({ appState }) {
           )}
 
           {/* COUNTDOWN phase */}
-          {phase === 'countdown' && (
+          {phase === "countdown" && (
             <motion.div
               key="countdown"
               className="flex flex-col items-center"
@@ -111,7 +115,7 @@ export default function BreathTest({ appState }) {
           )}
 
           {/* BLOWING phase */}
-          {phase === 'blowing' && (
+          {phase === "blowing" && (
             <motion.div
               key="blowing"
               className="flex flex-col items-center"
@@ -141,7 +145,7 @@ export default function BreathTest({ appState }) {
           )}
 
           {/* PROCESSING phase */}
-          {phase === 'processing' && (
+          {phase === "processing" && (
             <motion.div
               key="processing"
               className="flex flex-col items-center"
@@ -153,22 +157,24 @@ export default function BreathTest({ appState }) {
               <motion.div
                 className="w-16 h-16 rounded-full border-4 border-sp-slate border-t-sp-cyan mb-6"
                 animate={{ rotate: 360 }}
-                transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
               />
               <p className="text-sp-white font-heading text-lg font-semibold">
                 Analyzing...
               </p>
-              <p className="text-sp-gray text-sm mt-1">Processing your reading</p>
+              <p className="text-sp-gray text-sm mt-1">
+                Processing your reading
+              </p>
             </motion.div>
           )}
         </AnimatePresence>
 
         {/* Back button */}
-        {phase === 'ready' && (
+        {phase === "ready" && (
           <motion.button
             onClick={() => {
               resetTest();
-              navigate('/dashboard');
+              navigate("/dashboard");
             }}
             className="absolute top-6 left-6 text-sp-gray text-sm"
             initial={{ opacity: 0 }}

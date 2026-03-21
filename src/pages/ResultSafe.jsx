@@ -12,7 +12,7 @@ export default function ResultSafe({ appState }) {
   return (
     <Layout noPadding>
       <div
-        className="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-12"
+        className="min-h-dvh flex flex-col items-center justify-center px-6 py-12"
         style={{
           background: 'radial-gradient(ellipse at center top, rgba(16,185,129,0.15) 0%, #0F172A 70%)',
         }}
