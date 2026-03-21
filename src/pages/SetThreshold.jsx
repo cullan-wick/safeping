@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
 import { ArrowRight, Info } from 'lucide-react';
 import Layout from '../components/Layout';
 import ThresholdSlider from '../components/ThresholdSlider';
