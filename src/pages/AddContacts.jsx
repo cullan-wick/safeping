@@ -24,30 +24,30 @@ export default function AddContacts({ appState }) {
   };
 
   return (
-    <Layout>
-      <div className="flex flex-col min-h-dvh -my-6 -mx-5 px-5 py-6">
+    <Layout noPadding>
+      <div className="flex flex-col min-h-dvh px-5 py-8">
         {/* Step indicator */}
-        <div className="flex items-center gap-2 mb-2">
-          <div className="h-1 flex-1 rounded-full bg-sp-blue" />
-          <div className="h-1 flex-1 rounded-full bg-sp-blue" />
+        <div className="flex items-center gap-2 mb-3">
+          <div className="h-1.5 flex-1 rounded-full bg-sp-blue" />
+          <div className="h-1.5 flex-1 rounded-full bg-sp-blue" />
         </div>
-        <p className="text-sp-gray text-xs mb-8">Step 2 of 2</p>
+        <p className="text-sp-gray text-sm mb-10">Step 2 of 2</p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="font-heading text-3xl font-bold text-sp-white mb-2">
+          <h1 className="font-heading text-4xl font-bold text-sp-white mb-3">
             Add Your Crew
           </h1>
-          <p className="text-sp-gray text-sm mb-6">
+          <p className="text-sp-gray text-base mb-8">
             These friends will be pinged if you go over your limit.
           </p>
         </motion.div>
 
         {/* Contact list */}
-        <div className="flex-1 space-y-3 mb-6">
+        <div className="flex-1 space-y-3 mb-8">
           {contacts.map((contact, i) => (
             <motion.div
               key={contact.id}
@@ -64,7 +64,7 @@ export default function AddContacts({ appState }) {
         <motion.button
           onClick={handleComplete}
           disabled={contacts.length === 0}
-          className={`w-full py-4 rounded-2xl font-heading font-semibold text-base flex items-center justify-center gap-2 transition-colors ${
+          className={`w-full py-5 rounded-2xl font-heading font-semibold text-lg flex items-center justify-center gap-2 transition-colors ${
             contacts.length > 0
               ? 'bg-sp-blue text-white'
               : 'bg-sp-slate text-sp-gray cursor-not-allowed'
@@ -72,7 +72,7 @@ export default function AddContacts({ appState }) {
           whileTap={contacts.length > 0 ? { scale: 0.98 } : {}}
         >
           I'm Set
-          <ArrowRight size={18} />
+          <ArrowRight size={20} />
         </motion.button>
       </div>
     </Layout>

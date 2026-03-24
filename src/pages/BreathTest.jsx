@@ -21,12 +21,10 @@ export default function BreathTest({ appState }) {
     resetTest,
   } = useBreathTest(state.threshold, state.demoMode);
 
-  // Navigate to result when test completes
   useEffect(() => {
     if (phase === "result" && bacResult !== null) {
       const status = getBacStatus(bacResult, state.threshold);
 
-      // Save test to history
       const newTest = {
         id: `t-${Date.now()}`,
         timestamp: new Date().toISOString(),
@@ -41,7 +39,6 @@ export default function BreathTest({ appState }) {
         testHistory: [...(prev.testHistory || []), newTest],
       }));
 
-      // Small delay for the processing animation to feel complete
       const timer = setTimeout(() => {
         navigate(`/result/${status}`, {
           state: { bac: bacResult, threshold: state.threshold },
@@ -52,7 +49,6 @@ export default function BreathTest({ appState }) {
     }
   }, [phase, bacResult, state.threshold, state.contacts, navigate, setState]);
 
-  // Auto-start when mounting
   useEffect(() => {
     startTest();
   }, [startTest]);
@@ -61,7 +57,7 @@ export default function BreathTest({ appState }) {
     <Layout noPadding>
       <div className="min-h-dvh bg-sp-navy flex flex-col items-center justify-center px-6">
         <AnimatePresence mode="wait">
-          {/* READY phase */}
+          {/* READY */}
           {phase === "ready" && (
             <motion.div
               key="ready"
@@ -72,34 +68,30 @@ export default function BreathTest({ appState }) {
               transition={{ duration: 0.3 }}
             >
               <motion.div
-                className="w-20 h-20 rounded-2xl bg-sp-slate flex items-center justify-center mb-6"
-                animate={{ y: [0, -8, 0] }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                className="w-24 h-24 rounded-3xl bg-sp-slate flex items-center justify-center mb-8"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               >
-                <Smartphone size={36} className="text-sp-cyan" />
+                <Smartphone size={44} className="text-sp-cyan" />
               </motion.div>
-              <h2 className="font-heading text-2xl font-bold text-sp-white mb-2">
+              <h2 className="font-heading text-3xl font-bold text-sp-white mb-3">
                 Ready to Test
               </h2>
-              <p className="text-sp-gray text-sm mb-8 max-w-xs">
+              <p className="text-sp-gray text-base mb-10 max-w-xs">
                 Hold your phone near the breathalyzer device and tap when ready.
               </p>
               <motion.button
                 onClick={beginCountdown}
-                className="w-full max-w-xs px-8 py-4 rounded-2xl bg-linear-to-r from-sp-blue to-sp-cyan text-white font-heading font-semibold text-base flex items-center justify-center gap-2"
+                className="w-full max-w-xs py-5 rounded-2xl bg-linear-to-r from-sp-blue to-sp-cyan text-white font-heading font-semibold text-lg flex items-center justify-center gap-3"
                 whileTap={{ scale: 0.95 }}
               >
-                <Wind size={20} />
+                <Wind size={22} />
                 Start Test
               </motion.button>
             </motion.div>
           )}
 
-          {/* COUNTDOWN phase */}
+          {/* COUNTDOWN */}
           {phase === "countdown" && (
             <motion.div
               key="countdown"
@@ -109,12 +101,12 @@ export default function BreathTest({ appState }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
-              <p className="text-sp-gray text-sm mb-4">Get ready...</p>
+              <p className="text-sp-gray text-base mb-6">Get ready...</p>
               <CountdownTimer value={countdownValue} />
             </motion.div>
           )}
 
-          {/* BLOWING phase */}
+          {/* BLOWING */}
           {phase === "blowing" && (
             <motion.div
               key="blowing"
@@ -125,26 +117,26 @@ export default function BreathTest({ appState }) {
               transition={{ duration: 0.3 }}
             >
               <motion.p
-                className="text-sp-cyan text-lg font-heading font-semibold mb-6"
+                className="text-sp-cyan text-xl font-heading font-semibold mb-8"
                 animate={{ opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               >
                 Blow now...
               </motion.p>
               <BreathAnimation progress={blowProgress} />
-              <div className="mt-6 w-48 h-2 bg-sp-slate rounded-full overflow-hidden">
+              <div className="mt-8 w-56 h-2.5 bg-sp-slate rounded-full overflow-hidden">
                 <motion.div
                   className="h-full bg-sp-cyan rounded-full"
                   style={{ width: `${blowProgress * 100}%` }}
                 />
               </div>
-              <p className="text-sp-gray text-xs mt-2">
+              <p className="text-sp-gray text-sm mt-3">
                 {Math.round(blowProgress * 100)}% complete
               </p>
             </motion.div>
           )}
 
-          {/* PROCESSING phase */}
+          {/* PROCESSING */}
           {phase === "processing" && (
             <motion.div
               key="processing"
@@ -155,28 +147,28 @@ export default function BreathTest({ appState }) {
               transition={{ duration: 0.3 }}
             >
               <motion.div
-                className="w-16 h-16 rounded-full border-4 border-sp-slate border-t-sp-cyan mb-6"
+                className="w-20 h-20 rounded-full border-4 border-sp-slate border-t-sp-cyan mb-8"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
               />
-              <p className="text-sp-white font-heading text-lg font-semibold">
+              <p className="text-sp-white font-heading text-xl font-semibold">
                 Analyzing...
               </p>
-              <p className="text-sp-gray text-sm mt-1">
+              <p className="text-sp-gray text-base mt-2">
                 Processing your reading
               </p>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Back button */}
+        {/* Cancel */}
         {phase === "ready" && (
           <motion.button
             onClick={() => {
               resetTest();
               navigate("/dashboard");
             }}
-            className="absolute top-6 left-6 text-sp-gray text-sm"
+            className="absolute top-8 left-6 text-sp-gray text-base"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >

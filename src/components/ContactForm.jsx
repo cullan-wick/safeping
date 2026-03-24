@@ -30,22 +30,22 @@ export default function ContactForm({ onAdd }) {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border-2 border-dashed border-sp-gray/30 text-sp-gray hover:border-sp-blue hover:text-sp-blue transition-colors"
+        className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl border-2 border-dashed border-sp-gray/30 text-sp-gray hover:border-sp-blue hover:text-sp-blue transition-colors"
       >
-        <Plus size={18} />
-        <span className="text-sm font-medium">Add Contact</span>
+        <Plus size={20} />
+        <span className="text-base font-medium">Add Contact</span>
       </button>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-sp-slate rounded-2xl p-4 space-y-3">
+    <form onSubmit={handleSubmit} className="bg-sp-slate rounded-2xl p-5 space-y-3">
       <input
         type="text"
         placeholder="Name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        className="w-full bg-sp-navy/50 text-sp-white rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-sp-blue placeholder:text-sp-gray/50"
+        className="w-full bg-sp-navy/50 text-sp-white rounded-xl px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-sp-blue placeholder:text-sp-gray/50"
         autoFocus
       />
       <input
@@ -53,12 +53,12 @@ export default function ContactForm({ onAdd }) {
         placeholder="Phone number"
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
-        className="w-full bg-sp-navy/50 text-sp-white rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-sp-blue placeholder:text-sp-gray/50"
+        className="w-full bg-sp-navy/50 text-sp-white rounded-xl px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-sp-blue placeholder:text-sp-gray/50"
       />
       <select
         value={relationship}
         onChange={(e) => setRelationship(e.target.value)}
-        className="w-full bg-sp-navy/50 text-sp-white rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-sp-blue"
+        className="w-full bg-sp-navy/50 text-sp-white rounded-xl px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-sp-blue"
       >
         {RELATIONSHIP_OPTIONS.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -66,17 +66,17 @@ export default function ContactForm({ onAdd }) {
           </option>
         ))}
       </select>
-      <div className="flex gap-2">
+      <div className="flex gap-3">
         <button
           type="button"
           onClick={() => setIsOpen(false)}
-          className="flex-1 py-2.5 rounded-xl text-sm text-sp-gray bg-sp-navy/50"
+          className="flex-1 py-3.5 rounded-xl text-base text-sp-gray bg-sp-navy/50"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="flex-1 py-2.5 rounded-xl text-sm font-medium text-white bg-sp-blue"
+          className="flex-1 py-3.5 rounded-xl text-base font-medium text-white bg-sp-blue"
         >
           Add
         </button>

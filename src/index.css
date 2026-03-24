@@ -1,23 +1,20 @@
 @import "tailwindcss";
-@import "@fontsource/outfit/400.css";
-@import "@fontsource/outfit/500.css";
-@import "@fontsource/outfit/600.css";
-@import "@fontsource/outfit/700.css";
+@import "@fontsource-variable/dm-sans";
 
 @theme {
   --color-sp-navy: #080C18;
   --color-sp-navy-light: #0E1525;
-  --color-sp-slate: #161E30;
+  --color-sp-slate: #151D2E;
   --color-sp-blue: #4F8EFF;
   --color-sp-cyan: #22D3EE;
   --color-sp-green: #34D399;
   --color-sp-amber: #FBBF24;
   --color-sp-red: #F87171;
   --color-sp-white: #F1F5F9;
-  --color-sp-gray: #64748B;
+  --color-sp-gray: #7C8CA3;
 
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Outfit', sans-serif;
+  --font-heading: 'DM Sans Variable', sans-serif;
+  --font-body: 'DM Sans Variable', sans-serif;
 }
 
 * {
@@ -31,7 +28,7 @@ html, body {
   min-height: 100dvh;
   background-color: #080C18;
   color: #F1F5F9;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'DM Sans Variable', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -55,21 +52,21 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #4F8EFF;
   cursor: pointer;
   border: 2px solid #F1F5F9;
-  box-shadow: 0 0 12px rgba(79,142,255,0.4), 0 2px 8px rgba(0,0,0,0.3);
+  box-shadow: 0 0 16px rgba(79,142,255,0.4), 0 2px 8px rgba(0,0,0,0.3);
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #4F8EFF;
   cursor: pointer;
   border: 2px solid #F1F5F9;
-  box-shadow: 0 0 12px rgba(79,142,255,0.4), 0 2px 8px rgba(0,0,0,0.3);
+  box-shadow: 0 0 16px rgba(79,142,255,0.4), 0 2px 8px rgba(0,0,0,0.3);
 }

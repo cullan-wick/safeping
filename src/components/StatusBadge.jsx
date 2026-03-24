@@ -8,7 +8,7 @@ export default function StatusBadge({ status }) {
   const { bg, text, label } = config[status] || config.none;
 
   return (
-    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${bg} ${text}`}>
+    <span className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium ${bg} ${text}`}>
       {label}
     </span>
   );
